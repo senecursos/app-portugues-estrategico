@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Sala 14 | Português Estratégico</title>
+
+    <link rel="icon" type="image/png" href="estrategico.jpg">
+    <meta name="theme-color" content="#0b0f19">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* BRANCO PURO */
+            filter: brightness(0.98);   /* SUAVIZA A INTENSIDADE DO BRILHO PARA NÃO CANSAR A VISTA */
+            color: #000000;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* BARRA SUPERIOR (ROLA NORMALMENTE COM A PÁGINA) */
+        .top-navbar {
+            background-color: #0b0f19;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .btn-voltar {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .btn-voltar:hover {
+            color: #ffffff;
+        }
+
+        .badge-sala {
+            background-color: #254077;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* CABEÇALHO DA PÁGINA (CAPA E PERFIL CIRCULAR) */
+        .header-banner {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background-color: #0b0f19;
+            margin-bottom: 70px;
+        }
+
+        .capa-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .perfil-container {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background-color: #ffffff;
+            border: 4px solid #0b0f19;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .perfil-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BLOCO DE BOAS-VINDAS E ADVERTÊNCIA */
+        .secao-boas-vindas {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .subtexto-sala {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .saudacao-principal {
+            font-size: 24px;
+            font-weight: 900;
+            color: #254077;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .caixa-advertencia {
+            background-color: #fef2f2;
+            border-left: 5px solid #dc2626;
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            color: #7f1d1d;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* CONTEÚDO PRINCIPAL RESPONSIVO */
+        .main-container {
+            max-width: 900px;
+            width: 92%;
+            margin: 0 auto 60px auto;
+            flex: 1;
+        }
+
+        .divisor-linha {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #94a3b8, transparent);
+            margin-bottom: 28px;
+        }
+
+        .titulo-secao {
+            font-size: 28px;
+            font-weight: 800;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* QUESTÕES E ENUNCIADOS */
+        .bloco-questao {
+            margin-bottom: 42px;
+        }
+
+        .enunciado {
+            font-size: 20px;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            border-left: 5px solid #254077;
+            padding-left: 14px;
+        }
+
+        .lista-frases {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        /* PADRÃO ÚNICO E FIXO PARA TODAS AS FRASES */
+        .lista-frases li {
+            font-size: 18px;
+            font-weight: 500;
+            color: #000000;
+            padding: 14px 0;
+            border-bottom: 1px dashed #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .lista-frases li:last-child {
+            border-bottom: none;
+        }
+
+        /* ESTILO DOS DESTAQUES DENTRO DAS FRASES */
+        .lista-frases span {
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        /* NOTA DISCRETA DE DIREITOS AUTORAIS */
+        .nota-propriedade {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* RODAPÉ INSTITUCIONAL */
+        .footer-site {
+            background-color: #0b0f19;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* AJUSTES DE TELA (APENAS ESTRUTURA DE CAPA/PERFIL, SEM ALTERAR TAMANHO DE FONTE) */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .header-banner {
+                height: 140px;
+                margin-bottom: 50px;
+            }
+
+            .perfil-container {
+                width: 90px;
+                height: 90px;
+                bottom: -35px;
+            }
+
+            .main-container {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-banner {
+                height: 160px;
+                margin-bottom: 55px;
+            }
+
+            .perfil-container {
+                width: 95px;
+                height: 95px;
+                bottom: -40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR DE NAVEGAÇÃO -->
+    <nav class="top-navbar">
+        <a href="index.html" class="btn-voltar">&#8592; Voltar ao Início</a>
+        <span class="badge-sala">Sala 14</span>
+    </nav>
+
+    <!-- CABEÇALHO (CAPA E PERFIL CIRCULAR) -->
+    <header class="header-banner">
+        <img class="capa-img" src="imagem1.jpg" alt="Capa Português Estratégico">
+        <div class="perfil-container">
+            <img class="perfil-img" src="imagem2.jpg" alt="Prof. William Queiroz">
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-container">
+        
+        <hr class="divisor-linha">
+
+        <!-- BLOCO DE SAUDAÇÃO E ADVERTÊNCIA -->
+        <section class="secao-boas-vindas">
+            <div class="subtexto-sala">(Se esta é a sua sala...)</div>
+            <h2 class="saudacao-principal">SEJA MUITO BEM-VINDO(A)!</h2>
+            
+            <div class="caixa-advertencia">
+                <b>ENTRETANTO</b>, se esta não é a sua sala, você deveria gastar melhor o seu tempo estudando e concluindo as suas próprias missões em sua sala.
+            </div>
+        </section>
+
+        <h1 class="titulo-secao">
+            Conteúdo da Semana <span style="font-size: 24px;">⬇️</span>
+        </h1>
+
+        <!-- QUESTÃO 1 -->
+        <article class="bloco-questao">
+            <h2 class="enunciado">1) Classifique as orações substantivas reduzidas abaixo.</h2>
+            <ul class="lista-frases">
+                <li>1) A corregedoria insistiu em apurar rigorosamente todas as denúncias anônimas.</li>
+                <li>2) O principal objetivo da operação policial era desarticular a quadrilha interestadual.</li>
+                <li>3) É indispensável preservar o isolamento absoluto da cena do crime.</li>
+                <li>4) O regulamento interno impõe uma norma rigorosa: registrar todas as ocorrências no sistema.</li>
+                <li>5) O comandante mandou os recrutas reforçarem o patrulhamento noturno.</li>
+                <li>6) Os investigadores tinham plena certeza de encontrar novas pistas no veículo.</li>
+                <li>7) Convém analisar todos os registros telefônicos antes da audiência.</li>
+                <li>8) A perícia recomendou isolar imediatamente toda a área externa do galpão.</li>
+                <li>9) O magistrado mostrou-se favorável a conceder a liberdade provisória ao réu.</li>
+                <li>10) Restava apenas uma medida urgente aos agentes: evacuar imediatamente todo o prédio comercial.</li>
+                <li>11) O advogado de defesa opôs-se a adiarem o depoimento da testemunha principal.</li>
+                <li>12) A única alternativa encontrada pelos peritos foi refazer toda a análise balística.</li>
+            </ul>
+        </article>
+
+        <!-- QUESTÃO 2 -->
+        <article class="bloco-questao">
+            <h2 class="enunciado">2) Classifique as orações adjetivas reduzidas abaixo.</h2>
+            <ul class="lista-frases">
+                <li>1) Os investigadores interceptaram um veículo transportando armamento pesado na rodovia estadual.</li>
+                <li>2) O Código Penal brasileiro, promulgado na década de quarenta, passou por sucessivas atualizações legislativas.</li>
+                <li>3) O relatório final da corregedoria, a ser entregue ao comando-geral amanhã, detalha todas as falhas operacionais.</li>
+                <li>4) O perito criminal foi o único especialista a identificar a adulteração no chassi do veículo.</li>
+                <li>5) Os vestígios biológicos recolhidos na cena do delito comprovaram a presença do acusado no local.</li>
+                <li>6) O sistema de monitoramento por satélite, operando ininterruptamente nas fronteiras, auxilia o combate ao contrabando.</li>
+                <li>7) O delegado listou todos os documentos a analisar antes do encerramento do inquérito.</li>
+                <li>8) A sede da superintendência regional, inaugurada recentemente pelo governo estadual, concentra todas as delegacias especializadas.</li>
+                <li>9) As câmeras de segurança registraram dois suspeitos rondando a agência bancária durante a madrugada.</li>
+                <li>10) O mandado judicial expedido pelo juiz plantonista autorizou a busca e apreensão imediata.</li>
+                <li>11) A unidade de inteligência da polícia, monitorando as comunicações da quadrilha há meses, mapeou toda a rede criminosa.</li>
+                <li>12) O novo código de conduta da corporação, a entrar em vigor no próximo mês, estabelece regras mais rígidas.</li>
+            </ul>
+        </article>
+
+        <!-- QUESTÃO 3 -->
+        <article class="bloco-questao">
+            <h2 class="enunciado">3) Classifique as orações adverbiais reduzidas abaixo.</h2>
+            <ul class="lista-frases">
+                <li>1) Colaborando espontaneamente com as investigações, o acusado poderá obter redução de pena.</li>
+                <li>2) Ao ingressar no galpão abandonado, a equipe tática localizou o armamento escondido.</li>
+                <li>3) Embora cercado por diversas viaturas da corporação, o fugitivo recusou-se a se entregar.</li>
+                <li>4) Por apresentar documento de identidade falso na abordagem, o suspeito foi autuado em flagrante.</li>
+                <li>5) O interrogado respondeu a todas as perguntas da promotoria mantendo absoluta frieza.</li>
+                <li>6) Cumpridas todas as exigências previstas em lei, o magistrado expedirá o alvará de soltura.</li>
+                <li>7) A superintendência reforçou o efetivo na fronteira a fim de coibir o contrabando de armas.</li>
+                <li>8) Abalado com a contundência das provas periciais, o réu decidiu confessar toda a trama.</li>
+                <li>9) Patrulhando a rodovia estadual durante a madrugada, a guarnição interceptou o caminhão roubado.</li>
+                <li>10) Apesar de negar participação no assalto, o investigado caiu em contradição durante o depoimento.</li>
+                <li>11) O sistema de criptografia era complexo a ponto de impedir o acesso imediato dos peritos.</li>
+                <li>12) Concluído o exame de corpo de delito no instituto médico, o laudo foi juntado aos autos.</li>
+                <li>13) Os agentes infiltrados deixaram o prédio comercial sem levantar qualquer suspeita.</li>
+                <li>14) Faltando elementos mínimos de materialidade delitiva, o delegado arquivou o procedimento preliminar.</li>
+                <li>15) Mesmo enfrentando forte resistência na área de mata, os policiais concluíram o cerco tático.</li>
+                <li>16) A persistirem os indícios de fraude licitatória, o tribunal suspenderá a execução do contrato.</li>
+            </ul>
+        </article>
+
+        <!-- NOTA DE AUTORIA E PROPRIEDADE -->
+        <div class="nota-propriedade">
+            Todo o material contido nesta página é de autoria e propriedade do professor William Queiroz.
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer class="footer-site">
+        &copy; 2026 SENE. Todos os direitos reservados.
+    </footer>
+
+</body>
+</html>
